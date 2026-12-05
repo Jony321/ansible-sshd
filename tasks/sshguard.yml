@@ -1,0 +1,42 @@
+---
+- name: Install sshguard package
+  ansible.builtin.package:
+    name: "{{ sshd_sshguard_package }}"
+    state: present
+    use: "{{ (__sshd_is_ostree | d(false)) |
+      ternary('ansible.posix.rhel_rpm_ostree', omit) }}"
+
+- name: Ensure sshguard config directory exists
+  ansible.builtin.file:
+    path: "{{ sshd_sshguard_config_file | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy sshguard configuration
+  ansible.builtin.template:
+    src: sshguard.conf.j2
+    dest: "{{ sshd_sshguard_config_file }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: sshd_sshguard_restart
+
+- name: Deploy sshguard whitelist
+  ansible.builtin.template:
+    src: sshguard_whitelist.j2
+    dest: "{{ sshd_sshguard_whitelist_file }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: sshd_sshguard_restart
+
+- name: Enable and start sshguard service
+  ansible.builtin.service:
+    name: "{{ sshd_sshguard_service }}"
+    enabled: true
+    state: started
+  when:
+    - ansible_facts['virtualization_type'] | default(None) not in __sshd_skip_virt_env
+    - ansible_connection != 'chroot'

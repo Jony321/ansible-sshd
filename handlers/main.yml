@@ -77,3 +77,13 @@
     - sshd_allow_reload | bool
     - ansible_facts['os_family'] == 'OpenWrt'
   listen: sshd_reload
+
+- name: Restart sshguard service
+  ansible.builtin.service:
+    name: "{{ sshd_sshguard_service }}"
+    state: restarted
+  when:
+    - sshd_sshguard | bool
+    - ansible_facts['virtualization_type'] | default(None) not in __sshd_skip_virt_env
+    - ansible_connection != 'chroot'
+  listen: sshd_sshguard_restart

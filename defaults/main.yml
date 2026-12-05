@@ -148,3 +148,30 @@ sshd_manage_selinux: false
 sshd_systemd_unit: "{{ __sshd_systemd_unit }}"
 
 sshd_google_authenticator: false
+
+# If true, install and configure sshguard (brute-force protection).
+# Enabled by default; set to false to skip. Only runs on OSes that define
+# __sshd_sshguard_supported in their vars file (Debian/Ubuntu).
+sshd_sshguard: true
+
+# Package / service / paths — override only if you know what you are doing
+sshd_sshguard_package: "{{ __sshd_sshguard_package }}"
+sshd_sshguard_service: "{{ __sshd_sshguard_service }}"
+sshd_sshguard_config_file: "{{ __sshd_sshguard_config_file }}"
+sshd_sshguard_whitelist_file: "{{ __sshd_sshguard_whitelist_file }}"
+
+# sshguard.conf options (Debian/Ubuntu package defaults)
+sshd_sshguard_backend: "{{ __sshd_sshguard_backend }}"
+sshd_sshguard_logreader: "{{ __sshd_sshguard_logreader }}"
+sshd_sshguard_files: "{{ __sshd_sshguard_files }}"
+sshd_sshguard_threshold: 30
+sshd_sshguard_block_time: 120
+sshd_sshguard_detection_time: 1800
+# Colon-separated threshold:path, e.g. "60:/var/lib/sshguard/blacklist.db"
+# Empty string disables permanent blacklist.
+sshd_sshguard_blacklist_file: ""
+
+# Addresses that must never be blocked by sshguard
+sshd_sshguard_whitelist:
+  - "127.0.0.0/8"
+  - "::1/128"

@@ -11,6 +11,13 @@
   ansible.builtin.include_tasks: sshd.yml
   when: sshd_enable|bool
 
+- name: Configure sshguard
+  ansible.builtin.include_tasks: sshguard.yml
+  when:
+    - sshd_enable | bool
+    - sshd_sshguard | bool
+    - __sshd_sshguard_supported | default(false) | bool
+
 - name: Record role success fingerprint
   sr_fingerprint:
     sr_message: >-

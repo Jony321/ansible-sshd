@@ -1,0 +1,4 @@
+# {{ ansible_managed }}
+{% for entry in sshd_sshguard_whitelist %}
+{{ entry }}
+{% endfor %}

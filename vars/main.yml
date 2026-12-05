@@ -110,3 +110,14 @@ __sshd_socket_bind_ipv6only: false
 
 # Most of the distribution use sshd daemon directly as a service
 __sshd_systemd_unit: "service"
+
+# sshguard — disabled unless an OS vars file sets __sshd_sshguard_supported
+__sshd_sshguard_supported: false
+__sshd_sshguard_package: sshguard
+__sshd_sshguard_service: sshguard
+__sshd_sshguard_config_file: /etc/sshguard/sshguard.conf
+__sshd_sshguard_whitelist_file: /etc/sshguard/whitelist
+__sshd_sshguard_backend: /usr/libexec/sshguard/sshg-fw-nft-sets
+__sshd_sshguard_logreader: >-
+  LANG=C journalctl -afb -p info -n1 -o cat SYSLOG_FACILITY=4 SYSLOG_FACILITY=10
+__sshd_sshguard_files: ""

@@ -30,3 +30,4 @@ __sshd_environment_variable:
 # the defaults here represent the defaults shipped in the main sshd_config
 __sshd_service_after: auditd.service
 __sshd_service_alias: sshd
+__sshd_sshguard_supported: true
