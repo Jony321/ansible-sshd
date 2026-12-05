@@ -1,5 +1,35 @@
 ---
 ### USER OPTIONS
+# Default sshd config - should fit for every machine
+sshd_port: 909
+sshd:
+  Port: "{{ sshd_port }}"
+  Protocol: 2
+  HostKey:
+    - /etc/ssh/ssh_host_ed25519_key
+    - /etc/ssh/ssh_host_rsa_key
+  UsePrivilegeSeparation: yes
+  StrictModes: yes
+  PermitRootLogin: no
+  PubkeyAuthentication: yes
+  AuthorizedKeysFile: "%h/.ssh/authorized_keys"
+  IgnoreRhosts: yes
+  PermitEmptyPasswords: no
+  # https://blog.tankywoo.com/linux/2013/09/14/ssh-passwordauthentication-vs-challengeresponseauthentication.html
+  ChallengeResponseAuthentication: no
+  PasswordAuthentication: no
+  X11Forwarding: no
+  PrintMotd: yes
+  TCPKeepAlive: yes
+  PrintLastLog: yes
+  Banner: /etc/issue.net
+  AcceptEnv: "LANG LC_*"
+  UsePAM: yes
+  ClientAliveInterval: 120
+  KexAlgorithms: curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+  Ciphers: chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+  MACs: hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
+
 # Set to false to disable this role completely
 sshd_enable: true
 
